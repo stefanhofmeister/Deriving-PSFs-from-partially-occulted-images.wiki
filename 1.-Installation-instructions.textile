@@ -14,7 +14,7 @@ Optional:
 * gpufit
 
 Gpufit is available at https://gpufit.readthedocs.io/en/latest/ under the MIT license. For complex PSFs it can greatly speed up the fitting process, but it is also limited to fit 1000 PSF segments. If you want to install it, download the source code and compile it. Afterwards, you have to generate your own gpufit fitting model:
-* copy the multilinear_*.cuh files from this repository in Gpufit-master/Gpufit/models,
+* copy the multilinear_*.cuh files from this repository to Gpufit-master/Gpufit/models,
 * in Gpufit-master/Gpufit/models/models.cuh, add the following lines into the appropriate locations:
 ** To the include section:
 *** #include "multilinear_1024parameters.cuh"
