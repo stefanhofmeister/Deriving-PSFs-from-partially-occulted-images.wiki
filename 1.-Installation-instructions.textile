@@ -35,3 +35,4 @@ To the calculate_model function:
 * in Gpufit-master/Gpufit/python/pygpufit, add the following lines to the model IDs:
 **  MULTILINEAR_1024PARAMETERS = 14
 ** MULTILINEAR_REG_1024PARAMETERS = 15
+* Recompile Gpufit.
