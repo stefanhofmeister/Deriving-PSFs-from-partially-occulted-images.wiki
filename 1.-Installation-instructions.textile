@@ -12,3 +12,6 @@ Required:
 
 Optional: 
 * gpufit
+
+Gpufit is available at https://gpufit.readthedocs.io/en/latest/ under the MIT license. For complex PSFs it can greatly speed up the fitting process, but it is also limited to fit 1000 PSF segments. If you want to install it, download the source code and compile it. Afterwards, you have to generate your own gpufit fitting model:
+copy the 
