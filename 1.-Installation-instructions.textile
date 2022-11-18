@@ -19,7 +19,7 @@ Gpufit is available at https://gpufit.readthedocs.io/en/latest/ under the MIT li
 ** To the include section:
 *** #include "multilinear_1024parameters.cuh"
 *** #include "multilinear_reg_1024parameters.cuh"
-To the calculate_model function:
+** To the calculate_model function:
 *** case MULTILINEAR_1024PARAMETERS:
         calculate_multilinear_1024parameters(parameters, n_fits, n_points, value, derivative, point_index, fit_index, chunk_index, user_info, user_info_size);
         break;
