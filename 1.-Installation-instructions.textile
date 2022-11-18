@@ -16,13 +16,22 @@ Optional:
 Gpufit is available at https://gpufit.readthedocs.io/en/latest/ under the MIT license. For complex PSFs it can greatly speed up the fitting process, but it is also limited to fit 1000 PSF segments. If you want to install it, download the source code and compile it. Afterwards, you have to generate your own gpufit fitting model:
 * copy the multilinear_*.cuh files from this repository into Gpufit-master/Gpufit/models,
 * in Gpufit-master/Gpufit/models/models.cuh, add the following lines into the appropriate locations:
-** #include "multilinear_reg_1024parameters.cuh"
-** #include "multilinear_supportgrid_1024parameters.cuh"
-** case MULTILINEAR_1024PARAMETERS:
+** To the include section:
+*** #include "multilinear_1024parameters.cuh"
+*** #include "multilinear_reg_1024parameters.cuh"
+To the calculate_model function:
+*** case MULTILINEAR_1024PARAMETERS:
         calculate_multilinear_1024parameters(parameters, n_fits, n_points, value, derivative, point_index, fit_index, chunk_index, user_info, user_info_size);
         break;
-** case MULTILINEAR_REG_1024PARAMETERS:
+*** case MULTILINEAR_REG_1024PARAMETERS:
         calculate_multilinear_reg_1024parameters(parameters, n_fits, n_points, value, derivative, point_index, fit_index, chunk_index, user_info, user_info_size);
         break;
-** case MULTILINEAR_1024PARAMETERS:                n_parameters = 1024; n_dimensions = 1; break;
-**case MULTILINEAR_REG_1024PARAMETERS:           n_parameters = 1024; n_dimensions = 1; break;
+** To the configure_model function:
+*** case MULTILINEAR_1024PARAMETERS:                n_parameters = 1024; n_dimensions = 1; break;
+*** case MULTILINEAR_REG_1024PARAMETERS:           n_parameters = 1024; n_dimensions = 1; break;
+* in Gpufit-master/Gpufit/constants.h, add the following lines into the model IDs:
+**  MULTILINEAR_1024PARAMETERS = 14, 
+**  MULTILINEAR_REG_1024PARAMETERS = 15, 
+* in Gpufit-master/Gpufit/python/pygpufit, add the following lines to the model IDs:
+**  MULTILINEAR_1024PARAMETERS = 14
+** MULTILINEAR_REG_1024PARAMETERS = 15
